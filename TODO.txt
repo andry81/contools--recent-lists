@@ -3,6 +3,7 @@
   Add Notepad++ recent lists cleanup.
 
   %APPDATA%\Notepad++\config.xml
+  %APPDATA%\Notepad++\backup\
 
   NotepadPlus/FindHistory
   NotepadPlus/History

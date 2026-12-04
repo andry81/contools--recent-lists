@@ -10,13 +10,19 @@ setlocal
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"
 
+if not defined PROCESSOR_ARCHITECTURE (
+  echo;%?~%: error: PROCESSOR_ARCHITECTURE is not defined.
+  exit /b 255
+) >&2
+
 rem Under WOW64 (32-bit process in 64-bit Windows) restart script in 64-bit mode
-if "%PROCESSOR_ARCHITECTURE%" == "AMD64" goto X64
+if not "%PROCESSOR_ARCHITECTURE:64=%" == "%PROCESSOR_ARCHITECTURE%" goto X64
+
 if not defined PROCESSOR_ARCHITEW6432 goto X32
 
 rem restart in x64
-if exist "%SystemRoot%\System64\*" (
-  call :CMD "%%SystemRoot%%\System64\cmd.exe" /C @%%0 %%*
+if exist "%SystemRoot%\Sysnative\*" (
+  call :CMD "%%SystemRoot%%\Sysnative\cmd.exe" /C @%%0 %%*
   exit /b
 )
 
